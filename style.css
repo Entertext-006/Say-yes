@@ -1,0 +1,238 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '💕';
+      position: absolute;
+      font-size: 100px;
+      opacity: 0.1;
+      top: 10%;
+      left: 10%;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    body::after {
+      content: '💖';
+      position: absolute;
+      font-size: 80px;
+      opacity: 0.1;
+      bottom: 15%;
+      right: 10%;
+      animation: float 8s infinite ease-in-out;
+      animation-delay: 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(10deg); }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 60px 50px;
+      border-radius: 40px;
+      box-shadow: 0 20px 60px rgba(255, 154, 158, 0.4);
+      text-align: center;
+      max-width: 500px;
+      width: 100%;
+      position: relative;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+    }
+
+    .container::before {
+      content: '✨';
+      position: absolute;
+      top: -20px;
+      left: 30px;
+      font-size: 40px;
+      animation: twinkle 2s infinite;
+    }
+
+    .container::after {
+      content: '✨';
+      position: absolute;
+      top: -20px;
+      right: 30px;
+      font-size: 40px;
+      animation: twinkle 2s infinite;
+      animation-delay: 1s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    h1 {
+      color: #ff6b9d;
+      font-size: 36px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.8s ease;
+      text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+    }
+
+    .question {
+      font-size: 26px;
+      color: #ff6b9d;
+      margin-bottom: 50px;
+      animation: fadeIn 1s ease;
+      font-weight: 600;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 20px;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff6b9d 0%, #ffa4b6 100%);
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    #yesBtn:hover {
+      transform: scale(3.1);
+      box-shadow: 0 8px 25px rgba(255, 107, 157, 0.5);
+    }
+
+    #noBtn {
+      background: linear-gradient(135deg, #c9c9c9 0%, #a8a8a8 100%);
+      color: white;
+      position: relative;
+      transition: all 0.1s ease;
+    }
+
+    #noBtn.moving {
+      position: fixed;
+    }
+
+    .celebration {
+      animation: fadeIn 0.5s ease;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .celebration h2 {
+      color: #ff6b9d;
+      font-size: 40px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+    }
+
+    .celebration p {
+      font-size: 22px;
+      color: #ff8fab;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    .emoji {
+      font-size: 100px;
+      margin-bottom: 20px;
+      animation: bounceHeart 1s infinite;
+    }
+
+    @keyframes bounceHeart {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-20px) scale(1.1);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+    }
+
+    @keyframes sparkleAnim {
+      0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(0) rotate(360deg);
+      }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 40px;
+      animation: float-up 4s ease-in forwards;
+      opacity: 0;
+    }
+
+    @keyframes float-up {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-150vh) rotate(360deg);
+      }
+    }
